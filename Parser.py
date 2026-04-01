@@ -158,21 +158,21 @@ f = open('Frame.txt','r')
 
 log = open('Log.txt','w')
 
-readLine = 1
+readLine = 0
 
 errors = []
 
 for line in f:
 
-    if len(line) <= 128:
+    if len(line) <= 64:
         continue
 
     try:
         frame = line
 
         log.write('\n------------------------------------------------------------------------------------------------------\n')
-        log.write('Line - ' + str(readLine) + '\n')
         readLine += 1
+        log.write('Line - ' + str(readLine) + '\n')
 
         log.write('Frame > ' + frame + '\n')
         log.write('\n[    PHYSICAL LEVEL   ]\n\n')
@@ -194,20 +194,20 @@ for line in f:
             match version:
 
                 case '0800 [ IPv4 ]':
-                    log.write('Protocol > ' + protocol(NPDU) + '\n')
-                    protocol = protocol(NPDU)
-
+                    nProtocol = protocol(NPDU)
+                    log.write('Protocol > ' + nProtocol + '\n')
+                    
                     log.write('Source IPv4 > ' + sourceIPv4(NPDU) + '\n')
                     log.write('Destination IPv4 > ' + destinationIPv4(NPDU) + '\n')
 
                 case '86DD [ IPv6 ]':
                     log.write('Protocol > ' + protocolIPv6(NPDU) + '\n')
-                    protocol = protocolIPv6(NPDU)
+                    nProtocol = protocolIPv6(NPDU)
 
                     log.write('Source IPv6 > ' + sourceIPv6(NPDU) + '\n')
                     log.write('Destination IPv6 > ' + destinationIPv6(NPDU) + '\n')
 
-            match protocol:
+            match nProtocol:
 
                 case 'TCP':
                     TPDU = trasportPDU(frame,version)
@@ -243,4 +243,4 @@ print('Foud ' + str(readLine) + ' frames')
 print('Stopped  ' + str(len(errors)) + ' execution: \n')
 for e in errors:
     print(e)
-f.close
+f.close()
